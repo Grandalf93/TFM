@@ -36,3 +36,4 @@ srv/_*.py
 *.cfgc
 /cfg/cpp/
 /cfg/*.py
+google-chrome-stable_current_amd64.deb

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<robot name="my_trtbot">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>    
+      <geometry>
+        <mesh filename="package://start_robot/model/EnsambleV3-Assembly-DAE.dae" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>    
+</robot>

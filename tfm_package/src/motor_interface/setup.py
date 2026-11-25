@@ -24,8 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'read_position = motor_interface.ReadPosition:main',
-            'motor_driver_vel = motor_interface.MotorDriver_Vel:main',           
+            'read_twist = motor_interface.ReadTwist:main',
+            'motor_driver_vel = motor_interface.MotorDriver_ReadVel:main',           
             'robot_kinematics = motor_interface.DiffRobotKinematics:main',
         ],
     },
