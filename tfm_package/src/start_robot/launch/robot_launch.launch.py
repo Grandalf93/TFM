@@ -109,6 +109,26 @@ def generate_launch_description():
         )
     )
 
+
+    # ======================== GAZEBO BRIDGE SETUP ========================
+    # 8. Path to the gazebo_bridge.yaml file
+    bridge_config_file = os.path.join(
+        start_robot_share_dir,
+        'config',
+        'gazebo_bridge.yaml'
+    )
+
+    # 9. ROS 2 Gazebo Bridge Node
+    gazebo_bridge_node = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        parameters=[{
+            'config_file': bridge_config_file
+        }],
+        output='screen'
+    )
+
+
     return LaunchDescription([        
         kinematics_node,
         motor_node,
@@ -117,5 +137,6 @@ def generate_launch_description():
         rviz_node,
         gazebo_launch,
         spawn_robot_node,
+        gazebo_bridge_node,
         #rplidar_launch
     ])

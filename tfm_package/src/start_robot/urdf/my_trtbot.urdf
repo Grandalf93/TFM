@@ -1,6 +1,12 @@
 <?xml version="1.0"?>
-<robot name="my_trtbot">
+<robot name="my_trtbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+  <!-- ======================== Xacro Properties ======================== -->
+  <xacro:property name="package_name" value="start_robot"/>
+  
+
+
+  <!-- ============================ Materials ============================ -->
   <material name="blue">
     <color rgba="0.51 0.729 0.678 1"/>
   </material>
@@ -9,14 +15,20 @@
     <color rgba="0.5 0.5 0.5 1"/>
   </material>
 
-  <link name ="base_footprint">
-  </link>
+  <!-- ========================== Base footprint & Base Link ========================== -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.04725" rpy="0 0 0"/> 
+  </joint>
 
   <link name="base_link">
     <visual>
       <origin xyz="0 0 0" rpy="3.1416 0 4.71239"/>    
       <geometry>
-        <mesh filename="package://start_robot/model/EnsambleV3-Assembly-STL1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://${package_name}/model/EnsambleV3-Assembly-STL1.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="blue"/>
     </visual>
@@ -30,140 +42,91 @@
     <collision>
       <origin xyz="0 0 0" rpy="3.1416 0 4.71239"/>
       <geometry>
-        <mesh filename="package://start_robot/model/EnsambleV3-Assembly-STL1.stl" scale="0.001 0.001 0.001"/> <!-- Could not resolve-->
-      </geometry>
-    </collision>
-
-  </link>
-
-  <link name="right_wheel_link">
-    <visual>
-      <origin xyz="0.012 0.0 0.068" rpy="0 1.5708 0"/>  <!--Origin w.r.t joint origin-->  
-      <geometry>
-        <mesh filename="package://start_robot/model/Wheel.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="gray"/>
-    </visual>
-
-    <inertial>
-      <origin xyz="0.012 0.0 0.068" rpy="0 1.5708 0"/>
-      <mass value="0.1"/>
-      <inertia ixx="0.00003056" ixy="0.0" ixz="0.0" iyy="0.00003056" iyz="0.0" izz="0.00005445"/>
-    </inertial>
-
-    <collision>
-      <origin xyz="0.012 0.0 0.068" rpy="0 1.5708 0"/>
-      <geometry>
-        <mesh filename="package://start_robot/model/Wheel.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
-
-  </link>
-
-  <link name="left_wheel_link">
-    <visual>
-      <origin xyz="-0.012 0.0 -0.068" rpy="0 -1.5708 0"/>  <!--Origin w.r.t joint origin-->  
-      <geometry>
-        <mesh filename="package://start_robot/model/Wheel.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="gray"/>
-    </visual>
-
-    <inertial>
-      <origin xyz="-0.012 0.0 -0.068" rpy="0 -1.5708 0"/>
-      <mass value="0.1"/>
-      <inertia ixx="0.00003056" ixy="0.0" ixz="0.0" iyy="0.00003056" iyz="0.0" izz="0.00005445"/>
-    </inertial>
-
-    <collision>
-      <origin xyz="-0.012 0.0 -0.068" rpy="0 -1.5708 0"/>
-      <geometry>
-        <mesh filename="package://start_robot/model/Wheel.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
-
-  </link>
-
-  <link name="fcaster_wheel_link">
-    <visual>
-      <origin xyz="0.0 0.0 0.012" rpy="0 0 0"/>  <!--Origin w.r.t joint origin-->  
-      <geometry>
-        <sphere radius="0.0225"/>
-      </geometry>
-      <material name="gray"/>
-    </visual>
-
-    <inertial>
-      <origin xyz="0.0 0.0 0.012" rpy="0.0 0.0 0.0"/>
-      <mass value="0.1"/>
-      <inertia ixx="0.00002025" ixy="0.0" ixz="0.0" iyy="0.00002025" iyz="0.0" izz="0.00002025"/>
-    </inertial>
-
-    <collision>
-      <origin xyz="0.0 0.0 0.012" rpy="0 0 0"/>
-      <geometry>
-        <sphere radius="0.0225"/>
-      </geometry>
-    </collision>
-
-  </link>
-
-  <link name="rcaster_wheel_link">
-    <visual>
-      <origin xyz="0.0 0.0 0.012" rpy="0 0 0"/>  <!--Origin w.r.t joint origin-->  
-      <geometry>
-        <sphere radius="0.0225"/>
-      </geometry>
-      <material name="gray"/>
-    </visual>
-
-    <inertial>
-      <origin xyz="0.0 0.0 0.012" rpy="0 0 0"/>
-      <mass value="0.1"/>
-      <inertia ixx="0.00002025" ixy="0.0" ixz="0.0" iyy="0.00002025" iyz="0.0" izz="0.00002025"/>
-    </inertial>
-
-    <collision>
-      <origin xyz="0.0 0.0 0.012" rpy="0 0 0"/>
-      <geometry>
-        <sphere radius="0.0225"/>
+        <mesh filename="package://${package_name}/model/EnsambleV3-Assembly-STL1.stl" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
 
-<!--********************** JOINTS NAMES**************************** -->
-  <!-- First define offsets of joints and then define visuals-->
-  <joint name="base_footprint_joint" type="fixed">
-    <parent link="base_footprint"/>
-    <child link="base_link"/>
-    <origin xyz="0 0 0.04725" rpy="0 0 0"/> 
-  </joint>
+  <!-- ============================ Macros ============================ -->
+
+  <!-- Standard Wheel Macro -->
+  <xacro:macro name="wheel" params="prefix reflect_xyz reflect_rpy joint_y">
+    <link name="${prefix}_wheel_link">
+      <visual>
+        <origin xyz="${reflect_xyz}" rpy="${reflect_rpy}"/>  
+        <geometry>
+          <mesh filename="package://${package_name}/model/Wheel.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="gray"/>
+      </visual>
+
+      <inertial>
+        <origin xyz="0 0 0" rpy="${reflect_rpy}"/>
+        <mass value="0.1"/>
+        <inertia ixx="0.00003056" ixy="0.0" ixz="0.0" iyy="0.00003056" iyz="0.0" izz="0.00005445"/>
+      </inertial>
+
+      <collision>
+        <origin xyz="${reflect_xyz}" rpy="${reflect_rpy}"/>
+        <geometry>
+          <mesh filename="package://${package_name}/model/Wheel.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="base_${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <origin xyz="-0.001 ${joint_y} -0.017" rpy="-1.5708 0.0 0.0"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Caster Wheel Macro -->
+  <xacro:macro name="caster_wheel" params="prefix joint_x">
+    <link name="${prefix}caster_wheel_link">
+      <visual>
+        <origin xyz="0.0 0.0 0.012" rpy="0 0 0"/>  
+        <geometry>
+          <sphere radius="0.0225"/>
+        </geometry>
+        <material name="gray"/>
+      </visual>
+
+      <inertial>
+        <origin xyz="0.0 0.0 0.012" rpy="0 0 0"/>
+        <mass value="0.1"/>
+        <inertia ixx="0.00002025" ixy="0.0" ixz="0.0" iyy="0.00002025" iyz="0.0" izz="0.00002025"/>
+      </inertial>
+
+      <collision>
+        <origin xyz="0.0 0.0 0.012" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="0.0225"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="base_${prefix}caster_wheel_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${prefix}caster_wheel_link"/>
+      <origin xyz="${joint_x} 0.0 -0.036" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- ======================== Instantiating Components ======================== -->
+
+  <!-- Wheels -->
+  <xacro:wheel prefix="right" reflect_xyz="0.012 0.0 0.068" reflect_rpy="0 1.5708 0" joint_y="-0.095"/>
+  <xacro:wheel prefix="left" reflect_xyz="-0.012 0.0 -0.068" reflect_rpy="0 -1.5708 0" joint_y="0.095"/>
+
+  <!-- Caster Wheels -->
+  <xacro:caster_wheel prefix="f" joint_x="0.103"/>
+  <xacro:caster_wheel prefix="r" joint_x="-0.103"/>
 
 
-  <joint name="base_right_wheel_joint" type="continuous">
-    <parent link="base_link"/>
-    <child link="right_wheel_link"/>
-    <origin xyz="-0.001 -0.095 -0.017" rpy="-1.5708 0.0 0.0"/> <!--CORREGIR-->
-    <axis xyz="0 0 1"/>
-  </joint>
-
-  <joint name="base_left_wheel_joint" type="continuous">
-    <parent link="base_link"/>
-    <child link="left_wheel_link"/>
-    <origin xyz="-0.001 0.095 -0.017" rpy="-1.5708 0.0 0.0"/> <!--CORREGIR-->
-    <axis xyz="0 0 1"/>
-  </joint>
-
-  <joint name="base_fcaster_wheel_joint" type="fixed">
-    <parent link="base_link"/>
-    <child link="fcaster_wheel_link"/>
-    <origin xyz="0.103 0.0 -0.036" rpy="0 0 0"/>
-  </joint>
-
-  <joint name="base_rcaster_wheel_joint" type="fixed">
-    <parent link="base_link"/>
-    <child link="rcaster_wheel_link"/>
-    <origin xyz="-0.103 0.0 -0.036" rpy="0 0 0"/>
-  </joint>
+  <!-- ============================ Gazebo Plugin ============================ -->
+  <xacro:include filename="$(find start_robot)/urdf/mobile_base_gazebo.xacro" />
+  
 
 </robot>
