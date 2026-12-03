@@ -12,6 +12,13 @@ class IntelCameraPublisher(Node):
         self.publisher_ = self.create_publisher(Image, '/camera_intel/image_raw', 10)
         self.bridge = CvBridge()
         
+        # Check if any Intel RealSense devices are connected
+        ctx = rs.context()
+        devices = ctx.query_devices()
+        if len(devices) == 0:
+            self.get_logger().fatal("Intel RealSense camera is not connected! Terminating node.")
+            raise SystemExit("Intel RealSense camera is not connected!")
+        
         # Configure Intel RealSense Pipeline
         self.pipeline = rs.pipeline()
         self.config = rs.config()
@@ -51,18 +58,23 @@ class IntelCameraPublisher(Node):
             self.get_logger().error(f"Error publishing frame: {str(e)}")
 
     def destroy_node(self):
-        self.pipeline.stop()
+        try:
+            self.pipeline.stop()
+        except Exception:
+            pass
         super().destroy_node()
 
 def main(args=None):
     rclpy.init(args=args)
-    node = IntelCameraPublisher()
+    node = None
     try:
+        node = IntelCameraPublisher()
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, SystemExit):
         pass
     finally:
-        node.destroy_node()
+        if node is not None:
+            node.destroy_node()
         rclpy.shutdown()
 
 if __name__ == '__main__':

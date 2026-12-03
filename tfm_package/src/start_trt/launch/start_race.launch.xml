@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <!-- 1. camera_interface node -->
+  <node pkg="camera_interface" exec="publish_intel_camera" name="camera_publisher" output="screen" />
+
+  <!-- 2. imu_interface node -->
+  <node pkg="imu_interface" exec="imu_node" name="imu_reading" output="screen" />
+
+  <!-- 3. odometry node -->
+  <node pkg="odometry" exec="odom_node" name="odometry_calculator" output="screen" />
+
+  <!-- 4. bringup node -->  
+  <include file="$(find-pkg-share start_robot)/launch/robot_launch.launch.py" />
+</launch>

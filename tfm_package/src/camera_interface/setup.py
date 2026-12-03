@@ -25,7 +25,7 @@ setup(
     entry_points={
         'console_scripts': [            
             'publish_intel_camera = camera_interface.camera_publisher:main',
-            'publish_imu = camera_interface.camera_imu:main',
+            
         ],
     },
 )
