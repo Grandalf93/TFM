@@ -133,7 +133,7 @@ def generate_launch_description():
         kinematics_node,
         motor_node,
         robot_state_publisher_node,
-        joint_state_publisher_gui_node,
+        #joint_state_publisher_gui_node,
         rviz_node,
         gazebo_launch,
         spawn_robot_node,
